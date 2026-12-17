@@ -4,13 +4,14 @@ export const event = {
   dateLabel: 'Saturday, January 9, 2027', timeLabel: '9:00 AM–3:00 PM Pacific',
   shortDate: 'January 9, 2027', capacity: 100, checkIn: '8:30 AM',
   venueRoom: 'Cafeteria', buildWindow: '9:15 AM–12:15 PM', submissionTime: '12:15 PM',
-  deadlineDate: '2026-12-06', deadlineLabel: 'December 6, 2026',
+  deadlineDate: '2026-12-20', deadlineLabel: 'December 20, 2026',
   participantCutoff: null as string|null, sponsorCutoff: null as string|null,
   address: '16601 Riptide Wy, Lathrop, CA 95330', email: 'kwone@bantasd.org',
   postalAddress: {streetAddress:'16601 Riptide Wy',addressLocality:'Lathrop',addressRegion:'CA',postalCode:'95330',addressCountry:'US'},
   directions: 'https://www.google.com/maps/dir/?api=1&destination=River+Islands+High+School+16601+Riptide+Wy+Lathrop+CA+95330',
   participant: { url: 'https://forms.gle/Tdr3m6frKN5pmfBTA' as string|null, verified: false },
   sponsor: { url: 'https://forms.gle/FLytMPMBTxQf9oVL7', verified: false },
+  donationUrl: 'https://gofan.co/event/7162214?schoolId=CA87467',
 };
 
 export function eventState(now: number) {
@@ -25,7 +26,9 @@ export function applicationState(kind:'participant'|'sponsor',now:number) {
 }
 
 export type Sponsor={name:string;logo:string;website:string;tier?:string;displayOrder:number;confirmationStatus:'unconfirmed'|'confirmed'};
-export const sponsors:Sponsor[]=[{name:'Chick-fil-A',logo:'/chick-fil-a.svg',website:'https://www.chick-fil-a.com/',displayOrder:1,confirmationStatus:'confirmed'},{name:'Markivia Digital',logo:'/markivia-wordmark.png',website:'https://www.markiviadigital.com/',displayOrder:2,confirmationStatus:'confirmed'},{name:'CodeCrafters',logo:'/codecrafters-lockup.svg',website:'https://codecrafters.io/',displayOrder:3,confirmationStatus:'confirmed'},{name:'XYZ',logo:'/xyz-logo-color.svg',website:'https://gen.xyz/',displayOrder:4,confirmationStatus:'confirmed'},{name:'Interview Cake',logo:'/interview-cake-white.svg',website:'https://www.interviewcake.com/',displayOrder:5,confirmationStatus:'confirmed'},{name:'YRI Science',logo:'/yri-science.jpg',website:'https://www.yriscience.com/',displayOrder:6,confirmationStatus:'confirmed'},{name:'Easel Games',logo:'/easel-games.png',website:'https://easel.games/',displayOrder:7,confirmationStatus:'confirmed'},{name:'Doorstop Education',logo:'/doorstop-education.png',website:'https://doorstopeducation.org/',displayOrder:8,confirmationStatus:'confirmed'},{name:'RISE Global Education',logo:'/rise-research.png',website:'https://riseglobaleducation.com/',displayOrder:9,confirmationStatus:'confirmed'}];
+export const sponsors:Sponsor[]=[{name:'Chick-fil-A',logo:'/chick-fil-a.svg',website:'https://www.chick-fil-a.com/',displayOrder:1,confirmationStatus:'confirmed'},{name:'Markivia Digital',logo:'/markivia-wordmark.png',website:'https://www.markiviadigital.com/',displayOrder:2,confirmationStatus:'confirmed'},{name:'CodeCrafters',logo:'/codecrafters-lockup.svg',website:'https://codecrafters.io/',displayOrder:3,confirmationStatus:'confirmed'},{name:'XYZ',logo:'/xyz-logo-color.svg',website:'https://gen.xyz/',displayOrder:4,confirmationStatus:'confirmed'},{name:'Interview Cake',logo:'/interview-cake-white.svg',website:'https://www.interviewcake.com/',displayOrder:5,confirmationStatus:'confirmed'},{name:'YRI Science',logo:'/yri-science.jpg',website:'https://www.yriscience.com/',displayOrder:6,confirmationStatus:'confirmed'},{name:'Easel Games',logo:'/easel-games.png',website:'https://easel.games/',displayOrder:7,confirmationStatus:'confirmed'},{name:'Doorstop Education',logo:'/doorstop-education.png',website:'https://doorstopeducation.org/',displayOrder:8,confirmationStatus:'confirmed'},{name:'RISE Global Education',logo:'/rise-research.png',website:'https://riseglobaleducation.com/',displayOrder:9,confirmationStatus:'confirmed'},
+  {name:'Algoverse AI Research',logo:'/algoverse.jpg',website:'https://algoverseairesearch.org/',displayOrder:10,confirmationStatus:'confirmed'}
+];
 
 export const tiers=[
  {name:'Community Supporter',price:'$250',benefits:['Business logo in the website’s Community Supporters section.','Collective social media thank-you post.','Business name in event sponsor recognition.','Digital certificate of appreciation.','Recognition in the post-event community impact recap.']},

@@ -13,14 +13,14 @@ for(const [time,status] of [[start-1,'upcoming'],[start,'underway'],[end-1,'unde
 // Jump across a simulated background pause: derive fresh time instead of decrementing stale digits.
 assert.equal(eventState(start-3600000).remaining,3600000);assert.equal(eventState(start-60000).remaining,60000);
 for(const kind of ['participant','sponsor']){
- assert.equal(applicationState(kind,Date.parse('2026-12-05T23:59:59-08:00')),'open');
- assert.equal(applicationState(kind,Date.parse('2026-12-06T00:00:00-08:00')),'deadline-day');
- assert.equal(applicationState(kind,Date.parse('2026-12-06T23:59:59-08:00')),'deadline-day');
- assert.equal(applicationState(kind,Date.parse('2026-12-07T00:01:00-08:00')),'closed');
+ assert.equal(applicationState(kind,Date.parse('2026-12-19T23:59:59-08:00')),'open');
+ assert.equal(applicationState(kind,Date.parse('2026-12-20T00:00:00-08:00')),'deadline-day');
+ assert.equal(applicationState(kind,Date.parse('2026-12-20T23:59:59-08:00')),'deadline-day');
+ assert.equal(applicationState(kind,Date.parse('2026-12-21T00:01:00-08:00')),'closed');
 }
-event.participantCutoff='2026-12-06T17:00:00-08:00';
-assert.equal(applicationState('participant',Date.parse('2026-12-06T17:00:00-08:00')),'closed');
-assert.equal(applicationState('sponsor',Date.parse('2026-12-06T17:00:00-08:00')),'deadline-day');
+event.participantCutoff='2026-12-20T17:00:00-08:00';
+assert.equal(applicationState('participant',Date.parse('2026-12-20T17:00:00-08:00')),'closed');
+assert.equal(applicationState('sponsor',Date.parse('2026-12-20T17:00:00-08:00')),'deadline-day');
 event.participantCutoff=null;
 assert.equal(event.sponsorCutoff,null);assert.equal(event.participant.url,'https://forms.gle/Tdr3m6frKN5pmfBTA');assert.equal(event.sponsor.url,'https://forms.gle/FLytMPMBTxQf9oVL7');
 assert.equal(event.capacity,100);assert.equal(event.submissionTime,'12:15 PM');
@@ -28,13 +28,16 @@ assert.deepEqual(schedule.map(e=>e.time),['8:30 AM','9:00 AM','9:15 AM','12:15 P
 assert.deepEqual(tiers.map(t=>t.price),['$250','$500','$750','$1,000','$1,500+']);
 assert.deepEqual(tiers.map(t=>t.benefits.length),[5,5,6,7,7]);
 assert(tiers[1].benefits.some(s=>s.includes('production deadlines')));assert(tiers[4].benefits.some(s=>s.includes('school approval')));
-assert(sponsors.every(s=>s.confirmationStatus==='confirmed'));assert.equal(sponsors.length,9);assert.equal(sponsors[0].tier,undefined);
+assert(sponsors.every(s=>s.confirmationStatus==='confirmed'));assert.equal(sponsors.length,10);assert.equal(sponsors[0].tier,undefined);
+assert.equal(sponsors.find(s=>s.logo==='/algoverse.jpg')?.website,'https://algoverseairesearch.org/');
+assert.equal(event.donationUrl,'https://gofan.co/event/7162214?schoolId=CA87467');
 const files=await readdir(new URL('public/',root),{recursive:true});
 assert(!files.some(f=>/budget|prospect|volunteer|\.docx|\.xlsx|flyer/i.test(f)));
 const app=await readFile(new URL('src/App.tsx',root),'utf8');
 assert(!/\/edit|Dublin|SAP Office|TBD|Nine hours/.test(app+source));
 const checks=[];
 for(const folder of ['dist','dist-preview']){
+ assert((await stat(new URL(`${folder}/algoverse.jpg`,root))).size>0);
  for(const [route,prefix] of [['',''],['register/','Register | '],['sponsor/','Sponsor Us | '],['contact/','Contact | ']]){
   const html=await readFile(new URL(`${folder}/${route}index.html`,root),'utf8');
   const json=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);

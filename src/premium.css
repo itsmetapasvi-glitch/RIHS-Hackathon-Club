@@ -250,6 +250,8 @@ html[data-motion=reduced] .button:active{transform:none}
 .arrival-surface{color:var(--ink);--text-secondary:#285461}
 
 /* A continuous white-glass sponsor ribbon. Copies are visual only. */
+.our-sponsors .sponsor-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 30px}
+.our-sponsors .sponsor-actions .text-link{margin:0}
 .our-sponsors .sponsor-marquee{overflow:hidden;margin:0 -7vw 34px;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .our-sponsors .sponsor-track{display:flex;width:max-content;animation:sponsor-drift 48s linear infinite;will-change:transform}
 .our-sponsors .sponsor-logos{display:flex;flex:none;min-width:min(50vw,728px);gap:24px;padding:15px 12px;margin:0;align-items:center}
@@ -318,6 +320,8 @@ html{background:var(--scrollbar-track,var(--paper));scrollbar-width:thin;scrollb
 .our-sponsors .sponsor-panel>a,.our-sponsors .sponsor-panel .sponsor-copy{box-sizing:border-box;display:flex;flex:0 0 100%;width:100%;max-width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:24px;background:transparent;border:0;transform:none}
 .our-sponsors .sponsor-panel img{flex:none;width:auto;height:auto;max-width:100%;max-height:96px;object-fit:contain}
 .our-sponsors .sponsor-panel img.sponsor-logo-cake{box-sizing:border-box;width:96px;height:96px;padding:15px;border-radius:12px;background:var(--ink)}
+/* Frame the wordmark within the square artwork without stretching it. */
+.our-sponsors .sponsor-panel img[src="/algoverse.jpg"]{width:210px;height:96px;object-fit:cover;border-radius:12px}
 .our-sponsors .markivia-wordmark{display:flex;flex-direction:column;flex:none;align-items:flex-start;justify-content:center;gap:7px;white-space:nowrap;font-size:24px;line-height:1;letter-spacing:-.03em}
 .our-sponsors .markivia-wordmark>span{font-size:inherit;line-height:1;letter-spacing:-.03em}
 .our-sponsors .markivia-wordmark small{display:block;position:static;font-size:12px;line-height:1;letter-spacing:.26em}
@@ -349,6 +353,7 @@ button,.button,.menu-trigger{touch-action:manipulation;-webkit-tap-highlight-col
   .our-sponsors .sponsor-panel>a,.our-sponsors .sponsor-panel .sponsor-copy{padding:12px}
   .our-sponsors .sponsor-panel img{width:auto;height:auto;max-width:100%;max-height:80px}
   .our-sponsors .sponsor-panel img.sponsor-logo-cake{width:80px;height:80px;padding:12px}
+  .our-sponsors .sponsor-panel img[src="/algoverse.jpg"]{width:176px;height:80px}
   .our-sponsors .markivia-wordmark{font-size:clamp(16px,4.8vw,22px);padding:13px 12px;gap:7px}
   .our-sponsors .markivia-wordmark small{font-size:9px;letter-spacing:.24em;margin:0}
   .our-sponsors .sponsor-track{animation-duration:48s}

@@ -27,7 +27,7 @@ See premium-design-notes.md and premium-verification.json for the latest design 
 
 January 9, 2027, 9 AM–3 PM Pacific. Check-in 8:30 AM; building 9:15 AM–12:15 PM; submissions due 12:15 PM. Free participation; capacity 100. RIHS cafeteria, 16601 Riptide Wy, Lathrop, CA 95330. Advisor: kwone@bantasd.org.
 
-Participant and sponsor deadlines remain December 6, 2026. Exact cutoff times remain independently unset in src/event.ts.
+Participant and sponsor deadlines remain December 20, 2026. Exact cutoff times remain independently unset in src/event.ts.
 
 Participant: https://forms.gle/Tdr3m6frKN5pmfBTA
 Sponsor: https://forms.gle/FLytMPMBTxQf9oVL7
